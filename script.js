@@ -9,7 +9,7 @@ const campos = {
 
 async function buscarCEP(cep) {
     const cepLimpo = cep.replace(/\D/g, "");
-    if (cep.length !== 8) return;
+    if (cepLimpo.length !== 8) return;
 
     try {
         const response = await fetch(`https://viacep.com.br/ws/${cepLimpo}/json/`);
@@ -33,9 +33,9 @@ async function buscarCEP(cep) {
 
 campos.cep.addEventListener("input", () => {
     buscarCEP(campos.cep.value);
-})
+});
 
-function salvarDados () {
+function salvarDados() {
     const dados = {
         nome: campos.nome.value,
         cep: campos.cep.value,
@@ -54,11 +54,9 @@ Object.values(campos).forEach(campo => {
 
 function restaurarDados() {
     const dadosSalvos = localStorage.getItem("cadastroUsuario");
-
     if (!dadosSalvos) return;
 
     const dados = JSON.parse(dadosSalvos);
-
     Object.keys(dados).forEach(chave => {
         campos[chave].value = dados[chave];
     });
